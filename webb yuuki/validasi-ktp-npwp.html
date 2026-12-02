@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>validasi ktp & npwp</title>
+    <link rel="stylesheet" href="validasi-ktp-npwp.css">
+</head>
+<body>
+    <center>
+        <img src="Gambar_WhatsApp_2025-10-13_pukul_15.57.02_1c28bc3b-removebg-preview.png" alt="">
+    <h2>Form validasi ktp & npwp</h2>
+    <label for="ktp(16 digit):"></label> <br>
+    <input type="text" id="ktp" maxlength="16"> <br>
+    <div id="ktp Error" class="Error"></div>
+
+    <label> npwp (15 digit, format: 99.999.999.9-999.999)</label> <br>
+    <input type="text" id="npwp"> <br>
+    <div id="npwpError" class="Error"></div>
+
+    <button onclick="validasi()">validasi</button>
+    </center>
+    <script>
+        function validasi() {
+            const ktp = dokument.getElementById('ktp').value;
+            const npwp = dokument.getElementById('npwp').value;
+            const ktpError = dokument.getElementById('ktpError').value;
+            const npwpError = dokument.getElementById('npwpError').value;
+
+            //reset error
+            ktpError.textcontent ='';
+            npwpError.textcontent ='';
+
+            //validasi ktp
+            if (!/^\d{16}$/.test(ktp)) {
+                ktpError.textcontent='ktp harus 16 digit angka'
+            }
+
+            //validasi npwp
+            const npwpRegex = /^\d{2}\.\d{3}\.\d{3}\.\d{1}-\d{3}\.\d{3}$/;
+            if (!npwpRegex.test(npwp)) {
+                npwpError.textcontent = 'format npwp tidak valid'
+            }
+            if (ktpError.textcontent === '' && npwpError.textcontent === '') {
+                alert ('semua data valid!'); 
+            }
+        }
+    </script>
+
+</body>
+</html>

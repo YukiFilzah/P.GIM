@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 5px;
+    background-size: cover;
+    position: relative;
+    padding-bottom: 250px;
+    padding-top: 250px;
+    background-image: url(Gambar\ WhatsApp\ 2025-10-13\ pukul\ 16.29.33_614164b0.jpg);
+}
+input {
+    padding: 8px;
+    margin: 10px 0;
+    width: 300px;
+}
+.Error {
+    color: red;
+    font-size: 0.9em;
+}
+img {
+    max-width: 60%;
+}
+ .container {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    border-radius: 8px;
+    box-sizing: border-box ;
+    padding-top: 100px;
+ }

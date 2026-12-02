@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form pendaftaran</title>
+    <link rel="stylesheet" href="form-pendaftaran.css">
+</head>
+<body>
+    <div class="container">
+     <center>
+        <img src="Gambar_WhatsApp_2025-10-13_pukul_15.57.02_1c28bc3b-removebg-preview.png" alt="">
+    <h2>Form pendaftaran</h2> 
+    <label> Nama lengkap:</label> <br>  
+    <input type="text" id="Nama"> <br>
+    <div id="NamaError" class="Error"></div>
+
+    <label> Email: </label> <br>
+    <input type="Email" id="Email"> <br>
+    <div id="EmailError" class="Error"></div>
+
+    <label> Password (min.6 karakter):</label> <br>
+    <input type="Password" id="Password"> <br>
+    <div id="PassError" class="Error"></div>
+
+    <button onclick="validasiForm ()"><a href="validasi-ktp-npwp.html" style="color: black;"> login
+    </a></button>
+    </center>
+    </div>
+    <script>
+        function validasiForm () {
+            const Nama = document.getElementById('Nama').value.trim();
+            const Email = document.getElementById('Email').value.trim();
+            const Password = document.getElementById('Password').value;
+
+            const NamaError = document.getElementById('NamaError');
+            const EmailError = document.getElementById('EmailError');
+            const PasswordError = document.getElementById('PasswordError');
+
+            //reseError
+            NamaError.textContent = '';
+            EmailError.textContent = '';
+            PassError.textContent = '';
+
+            let valid = true;
+
+            if (Nama.lenght < 3) {
+                NamaError.textContent = 'Nama minimal 3 karakter.'; 
+                valid = false;
+           }
+
+           if (!Email.includes ('@') || !Email.includes ('.')){
+            EmailError.textContent = 'Password minimal 6 karakter.';
+            valid = false; 
+           }
+
+           if (Password.lenght < 6) {
+            PassError.textContent = 'Password minimal 6 karakter.';
+            valid = false
+           }
+
+           if (valid) {
+            alert ('pendaftaran berhasil!');
+           }
+        }
+    </script>
+</body>
+</html>
